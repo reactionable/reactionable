@@ -15,8 +15,9 @@ publishing, AI release notes, and recovery.
 1. Ensure any install or build dependencies are removed before the end of the
    layer when doing a build.
 2. Update the affected guides in `docs/` and keep examples aligned with changes
-   to the public interface. Keep the root README focused on getting started.
-3. Use Conventional Commits for pull request titles. The release workflow
+   to the public interface. Keep the root readme focused on getting started.
+3. Follow the [shared commit policy](docs/development/commits.md) for commits and
+   pull request titles. The release workflow
    updates package versions using [SemVer](https://semver.org/) and publishes
    release notes on GitHub.
 4. You may merge the Pull Request in once you have the sign-off of two other
@@ -72,7 +73,7 @@ offensive, or harmful.
 
 This Code of Conduct applies both within project spaces and in public spaces
 when an individual is representing the project or its community. Examples of
-representing a project or community include using an official project e-mail
+representing a project or community include using an official project email
 address, posting via an official social media account, or acting as an appointed
 representative at an online or offline event. Representation of a project may be
 further defined and clarified by project maintainers.
