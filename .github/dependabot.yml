@@ -56,7 +56,6 @@ updates:
           - "*"
     commit-message:
       prefix: build
-      include: scope
 
   - package-ecosystem: github-actions
     directory: "/"
@@ -71,7 +70,6 @@ updates:
           - "*"
     commit-message:
       prefix: build
-      include: scope
 
   - package-ecosystem: "devcontainers"
     open-pull-requests-limit: 20
@@ -86,4 +84,3 @@ updates:
           - "*"
     commit-message:
       prefix: build
-      include: scope
