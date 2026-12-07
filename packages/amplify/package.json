@@ -1,6 +1,6 @@
 {
 	"name": "@reactionable/amplify",
-	"version": "1.0.2",
+	"version": "1.0.3",
 	"description": "Reactionable package for Amplify",
 	"files": [
 		"lib"
@@ -48,7 +48,7 @@
 	"homepage": "https://github.com/reactionable/reactionable#readme",
 	"dependencies": {
 		"@aws-amplify/ui-react": "^6.15.7",
-		"@reactionable/core": "^1.0.2",
+		"@reactionable/core": "^1.0.3",
 		"aws-amplify": "^6.22.2"
 	},
 	"publishConfig": {

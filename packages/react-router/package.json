@@ -1,6 +1,6 @@
 {
 	"name": "@reactionable/react-router",
-	"version": "1.0.2",
+	"version": "1.0.3",
 	"description": "Reactionable Router package for react-router",
 	"files": [
 		"lib"
@@ -46,7 +46,7 @@
 	},
 	"homepage": "https://github.com/reactionable/reactionable#readme",
 	"dependencies": {
-		"@reactionable/core": "^1.0.2",
+		"@reactionable/core": "^1.0.3",
 		"react-helmet": "^6.1.0",
 		"react-router": "^8.5.3"
 	},
