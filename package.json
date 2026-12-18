@@ -23,7 +23,7 @@
 		"@chromatic-com/storybook": "^5.6.1",
 		"@commitlint/cli": "21.3.0",
 		"@commitlint/config-nx-scopes": "^21.3.0",
-		"@hoverkraft/commitlint-config": "0.0.2",
+		"@hoverkraft/commitlint-config": "0.0.3",
 		"@storybook/addon-docs": "^11.0.7",
 		"@storybook/react-vite": "^11.0.7",
 		"@ts-dev-tools/react": "^1.12.4",
