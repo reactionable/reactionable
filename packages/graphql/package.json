@@ -51,7 +51,7 @@
 	},
 	"homepage": "https://github.com/reactionable/reactionable#readme",
 	"dependencies": {
-		"@apollo/client": "^4.3.9",
+		"@apollo/client": "^4.3.11",
 		"@reactionable/core": "^1.0.3",
 		"apollo-upload-client": "^20.0.0",
 		"cross-fetch": "^4.1.0",
