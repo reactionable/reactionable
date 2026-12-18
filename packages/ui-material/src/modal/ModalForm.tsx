@@ -8,7 +8,6 @@ import {
 	type IFormFieldsProps,
 	type IFormValues,
 	type IFormWrapperProps,
-	keyFromSelector,
 	useTranslation,
 } from "@reactionable/core";
 import type { ReactElement } from "react";
@@ -57,8 +56,7 @@ function ModalFormChildren<
 	});
 
 	const cancel = useFormButton({
-		children:
-			cancelButton ?? t(keyFromSelector(($) => $.Cancel, { ns: "common" })),
+		children: cancelButton ?? t(($) => $.Cancel),
 		disabled: formikProps.isSubmitting,
 		onClick: closeModal,
 		color: "secondary",

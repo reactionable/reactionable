@@ -14,7 +14,7 @@ const testQuery = `query Test() {
 
 describe("useQuery", () => {
 	it("should render without crashing", async () => {
-		const graphqlSpy = jest.spyOn(GraphQLAPI, "graphql");
+		const graphqlSpy = vi.spyOn(GraphQLAPI, "graphql");
 		graphqlSpy.mockResolvedValueOnce({ data: { test: {} } } as unknown as {
 			data: ITestData;
 		});

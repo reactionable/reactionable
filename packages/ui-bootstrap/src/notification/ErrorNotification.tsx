@@ -3,7 +3,6 @@ import {
 	type IErrorNotificationProps as ICoreErrorNotificationProps,
 	type IUseErrorNotificationProps as ICoreUseErrorNotificationProps,
 	type IUseErrorNotificationResult,
-	keyFromSelector,
 	useErrorNotification as useCoreErrorNotification,
 	useTranslation,
 } from "@reactionable/core";
@@ -21,9 +20,7 @@ export const ErrorNotification: ErrorNotificationComponent = ({
 }: IErrorNotificationProps): ReactElement => {
 	const { t } = useTranslation("common");
 	if (!title) {
-		title = t(
-			keyFromSelector(($) => $["An error has occured"], { ns: "common" }),
-		);
+		title = t(($) => $["An error has occured"]);
 	}
 
 	return (

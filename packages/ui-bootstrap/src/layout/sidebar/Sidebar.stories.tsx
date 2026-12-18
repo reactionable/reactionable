@@ -3,7 +3,6 @@ import "../../../stories/config";
 import { faAtom } from "@fortawesome/free-solid-svg-icons";
 import {
 	generatePath,
-	keyFromSelector,
 	useRouteMatch,
 	useTranslation,
 } from "@reactionable/core";
@@ -32,11 +31,9 @@ const SampleComponent: FC = () => {
 	setNavItems([
 		{
 			href: generatePath(`${match.path}/sample`, match.params),
-			title: t(
-				keyFromSelector(($) => $["Go to sample page"], { ns: "common" }),
-			),
+			title: t(($) => $["Go to sample page"]),
 			icon: { icon: faAtom },
-			children: t(keyFromSelector(($) => $.Sample, { ns: "common" })),
+			children: t(($) => $.Sample),
 		},
 	]);
 

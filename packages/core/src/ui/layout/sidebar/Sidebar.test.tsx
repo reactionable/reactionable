@@ -1,6 +1,4 @@
-import "@testing-library/jest-dom";
-
-import { composeStories } from "@storybook/react";
+import { composeStories } from "@storybook/react-vite";
 import { render } from "@testing-library/react";
 
 import { i18nTestInstance } from "../../../testing/I18n";
@@ -9,6 +7,15 @@ import { Sidebar, useSidebarContext } from "./Sidebar";
 import * as stories from "./Sidebar.stories";
 
 const { BasicSidebar } = composeStories(stories);
+
+function SidebarChildren() {
+	const { setNavItems } = useSidebarContext();
+	setNavItems([
+		{ href: "/test", children: "Nav item", "data-testid": "nav-item" },
+	]);
+
+	return <>Children</>;
+}
 
 describe("Sidebar", () => {
 	beforeAll(i18nTestInstance);
@@ -22,15 +29,6 @@ describe("Sidebar", () => {
 	});
 
 	it("should display nav items", () => {
-		const SidebarChildren = () => {
-			const { setNavItems } = useSidebarContext();
-			setNavItems([
-				{ href: "/test", children: "Nav item", "data-testid": "nav-item" },
-			]);
-
-			return <>Children</>;
-		};
-
 		const { getByTestId } = render(
 			<Sidebar>
 				<SidebarChildren />

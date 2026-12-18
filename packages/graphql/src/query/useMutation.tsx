@@ -1,10 +1,9 @@
-import type { FetchResult, MutationOptions } from "@apollo/client/core";
-import type { Unmasked } from "@apollo/client/masking";
 import type {
-	MutationFunctionOptions,
-	MutationHookOptions,
-	MutationResult,
-} from "@apollo/client/react";
+	ApolloCache,
+	ApolloClient,
+	TypedDocumentNode,
+} from "@apollo/client/core";
+import type { Unmasked } from "@apollo/client/masking";
 import { useMutation as useMutationHook } from "@apollo/client/react";
 import {
 	extractGqlData,
@@ -16,88 +15,56 @@ import {
 export type IMutationOptions<
 	TData = IData,
 	TVariables extends IVariables = IVariables,
-> = Omit<MutationOptions<TData, TVariables>, "mutation">;
+> = Omit<ApolloClient.MutateOptions<TData, TVariables>, "mutation">;
 
 export type IMutationFunctionOptions<
 	TData = IData,
 	TVariables extends IVariables = IVariables,
-> = MutationFunctionOptions<TData, TVariables>;
+> = useMutationHook.MutationFunctionOptions<TData, TVariables>;
 
 export type IMutationHookOptions<
 	TData extends IData = IData,
 	TVariables extends IVariables = IVariables,
-> = MutationHookOptions<TData, TVariables>;
+> = useMutationHook.Options<TData, TVariables>;
 
 export type IUseMutationResult<
 	TData = IData,
 	TVariables extends IVariables = IVariables,
-> = Omit<MutationResult<TData>, "data"> & {
-	data: TData | undefined;
-	mutate: (options?: IMutationFunctionOptions<TData, TVariables>) => Promise<
-		FetchResult<TData> & {
-			data: TData | undefined;
-		}
-	>;
-};
+> = ReturnType<typeof useMutation<TData, TVariables>>;
 
 export function useMutation<
 	TData extends IData = IData,
 	TVariables extends IVariables = IVariables,
->(
-	mutation: string,
-	options?: IMutationHookOptions<TData, TVariables>,
-): IUseMutationResult<TData, TVariables> {
-	const gqlQuery = stringToGQL(mutation);
+>(mutation: string, options?: IMutationHookOptions<TData, TVariables>) {
+	const gqlQuery: TypedDocumentNode<TData, TVariables> = stringToGQL(mutation);
 
 	const update = options?.update;
 
-	type UpdateFunction = NonNullable<
-		IMutationHookOptions<TData, TVariables>["update"]
-	>;
-
-	const [mutate, { error, data, ...result }] = useMutationHook<
+	// Hook options may include partial variables, but no variable is guaranteed here.
+	const mutationOptions: useMutationHook.Options<
 		TData,
-		TVariables
-	>(gqlQuery, {
+		TVariables,
+		ApolloCache,
+		Record<never, never>
+	> = {
 		...options,
-		...(update
-			? {
-					update: ((
-						cache: unknown,
-						mutationResult: unknown,
-						...othersArguments: unknown[]
-					) => {
-						const mutationResultRecord = mutationResult as {
-							data?: unknown;
-						} & Record<string, unknown>;
-						const updateData = extractGqlData<TData>(
-							mutationResultRecord.data as IData,
-						) as Unmasked<TData>;
-						const nextResult = { ...mutationResultRecord, data: updateData };
-						if (othersArguments.length) {
-							return (
-								update as unknown as (
-									cache: unknown,
-									result: unknown,
-									options: unknown,
-								) => unknown
-							)(cache, nextResult, othersArguments[0]) as never;
-						}
-
-						return (
-							update as unknown as (cache: unknown, result: unknown) => unknown
-						)(cache, nextResult) as never;
-					}) as UpdateFunction,
-				}
-			: undefined),
-	});
+		update: update
+			? (cache, { data, ...response }, context) =>
+					update(
+						cache,
+						{ ...response, data: extractGqlData<Unmasked<TData>>(data) },
+						context,
+					)
+			: undefined,
+	};
+	const [mutate, { error, data, ...result }] = useMutationHook(
+		gqlQuery,
+		mutationOptions,
+	);
 
 	return {
-		mutate: async (options?: IMutationFunctionOptions<TData, TVariables>) => {
-			const mutateFn = mutate as unknown as (
-				options?: IMutationFunctionOptions<TData, TVariables>,
-			) => Promise<FetchResult<TData>>;
-			const { data, ...result } = await mutateFn(options);
+		mutate: async (...args: Parameters<typeof mutate>) => {
+			const { data, ...result } = await mutate(...args);
 			return {
 				...result,
 				data: extractGqlData<TData>(data),
@@ -107,7 +74,7 @@ export function useMutation<
 			result.called && !result.loading && !error
 				? extractGqlData<TData>(data)
 				: undefined,
-		error: error ? error : undefined,
+		error,
 		...result,
 	};
 }

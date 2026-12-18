@@ -1,8 +1,7 @@
 import { i18nTestInstance } from "@reactionable/core";
-import { composeStories } from "@storybook/react";
+import { composeStories } from "@storybook/react-vite";
 import { fireEvent, render } from "@testing-library/react";
 
-import { TestWrapper } from "../testing/TestWrapper";
 import { Confirmation } from "./Confirmation";
 import * as stories from "./Confirmation.stories";
 
@@ -27,34 +26,31 @@ describe("Confirmation", () => {
 		});
 	});
 
-	it.skip("should confirm", async () => {
-		const callback = jest.fn();
-
-		const { getByText } = render(
-			<TestWrapper>
-				<Confirmation title="test" callback={callback} />
-			</TestWrapper>,
+	it("allows dragging by the title before confirming", () => {
+		const callback = vi.fn();
+		const { getByRole } = render(
+			<Confirmation title="Move me" callback={callback} />,
 		);
+		const dialog = getByRole("dialog");
+		fireEvent.mouseDown(getByRole("heading", { name: "Move me" }), {
+			clientX: 10,
+			clientY: 10,
+		});
+		fireEvent.mouseMove(document, { clientX: 40, clientY: 30 });
+		fireEvent.mouseUp(document);
+		expect(dialog).toHaveStyle({ transform: "translate(30px,20px)" });
 
-		fireEvent.click(getByText("OK"));
-
+		fireEvent.click(getByRole("button", { name: "OK" }));
 		expect(callback).toHaveBeenCalledWith(true);
 	});
 
-	it.skip("should cancel", async () => {
-		const callback = jest.fn();
-
-		const { getByText } = render(
-			<TestWrapper>
-				<Confirmation title="test" callback={callback} />
-			</TestWrapper>,
+	it("should cancel", () => {
+		const callback = vi.fn();
+		const { getByRole } = render(
+			<Confirmation title="test" callback={callback} />,
 		);
 
-		// Wait for the confirmation to be displayed
-		await new Promise((resolve) => setTimeout(resolve, 100));
-
-		fireEvent.click(getByText("Cancel"));
-
+		fireEvent.click(getByRole("button", { name: "Cancel" }));
 		expect(callback).toHaveBeenCalledWith(false);
 	});
 });

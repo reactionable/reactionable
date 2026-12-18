@@ -27,6 +27,7 @@
 		"experimentalDecorators": true,
 		"emitDecoratorMetadata": true
 	},
+	"exclude": ["node_modules", "build", "packages/*/lib", "**/coverage"],
 	"paths": {
 		"@reactionable/*": ["packages/*"]
 	}

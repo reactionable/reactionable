@@ -1,6 +1,6 @@
 import { i18nTestInstance } from "@reactionable/core";
 
-import { composeStories } from "@storybook/react";
+import { composeStories } from "@storybook/react-vite";
 import { render } from "@testing-library/react";
 import * as stories from "./Loader.stories";
 

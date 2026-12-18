@@ -19,7 +19,7 @@ export const BasicBody: Story = {
 		children: (
 			<Body>
 				<Paper elevation={3}>
-					<Box p={2}>
+					<Box sx={{ p: 2 }}>
 						<h1>Hello, world!</h1>
 						<p>
 							<b>Lorem Ipsum</b> is simply dummy text of the printing and

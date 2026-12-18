@@ -22,7 +22,7 @@
 		"build": "npm run build:pre && npm run build:lib",
 		"build:ci": "npm run build:pre && npm run build:lib",
 		"build:clean": "rimraf lib",
-		"build:barrelsby": "npm exec barrelsby -- --noHeader -d src --exclude \".+\\.test\\..+\" --exclude \".+\\.stories\\..+\" --exclude \".+/__mocks__/.+\" --delete -q && npm exec prettier -- --write src/index.ts",
+		"build:barrelsby": "barrelsby --noHeader -d src --exclude \".+\\.test\\..+\" --exclude \".+\\.stories\\..+\" --exclude \".+/__mocks__/.+\" --delete -q && biome format --write src/index.ts",
 		"build:lib": "tsc --pretty -p tsconfig.build.json --outDir lib/",
 		"build:docs": "typedoc --tsconfig tsconfig.build.json",
 		"lint": "biome lint --error-on-warnings .",
@@ -48,7 +48,7 @@
 	"dependencies": {
 		"@reactionable/core": "^1.0.3",
 		"react-helmet": "^6.1.0",
-		"react-router": "^8.5.4"
+		"react-router": "^8.5.5"
 	},
 	"devDependencies": {
 		"@types/react-helmet": "^6.1.11"

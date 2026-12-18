@@ -6,7 +6,7 @@ import {
 	useState,
 } from "react";
 
-import { keyFromSelector, useTranslation } from "../../i18n/I18n";
+import { useTranslation } from "../../i18n/I18n";
 
 export interface IModalProps {
 	title: ReactNode;
@@ -36,9 +36,7 @@ export function Modal<P extends IModalProps = IModalProps>({
 		<div {...modalProps} hidden={!show}>
 			<div>
 				<div>{title}</div>
-				<button onClick={handleOnClose}>
-					{t(keyFromSelector(($) => $.Close, { ns: "common" }))}
-				</button>
+				<button onClick={handleOnClose}>{t(($) => $.Close)}</button>
 			</div>
 			{children}
 		</div>

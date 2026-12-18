@@ -5,7 +5,7 @@ import type {
 	ReactNode,
 } from "react";
 
-import { keyFromSelector, useTranslation } from "../i18n/I18n";
+import { useTranslation } from "../i18n/I18n";
 
 type IHtmlFormButtonProps = DetailedHTMLProps<
 	React.ButtonHTMLAttributes<HTMLButtonElement>,
@@ -47,15 +47,11 @@ export function useSubmitFormButton<FormButtonProps extends IFormButtonProps>({
 	...props
 }: IUseSubmitFormButtonProps<FormButtonProps>): ReactNode | undefined {
 	const { t } = useTranslation("common");
-	switch (typeof children) {
-		case "boolean":
-			children = t(keyFromSelector(($) => $.Save, { ns: "common" }));
-			break;
-	}
+	const label = typeof children === "boolean" ? t(($) => $.Save) : children;
 
 	return useFormButton<FormButtonProps>({
 		...props,
-		children,
+		children: label,
 		type: "submit",
 	} as IUseFormButtonProps<FormButtonProps>);
 }

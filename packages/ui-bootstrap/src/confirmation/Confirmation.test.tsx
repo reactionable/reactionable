@@ -1,5 +1,5 @@
 import { i18nTestInstance } from "@reactionable/core";
-import { composeStories } from "@storybook/react";
+import { composeStories } from "@storybook/react-vite";
 import { fireEvent, render } from "@testing-library/react";
 
 import { TestWrapper } from "../testing/TestWrapper";
@@ -28,7 +28,7 @@ describe("Confirmation", () => {
 	});
 
 	it("should confirm", async () => {
-		const callback = jest.fn();
+		const callback = vi.fn();
 
 		const { getByText } = render(
 			<TestWrapper>
@@ -42,7 +42,7 @@ describe("Confirmation", () => {
 	});
 
 	it("should cancel", async () => {
-		const callback = jest.fn();
+		const callback = vi.fn();
 
 		const { getByText } = render(
 			<TestWrapper>

@@ -72,10 +72,7 @@ async function fetchListData<
 }
 
 type IResultData<TData extends IData = IData> =
-	| AmplifyListType<TData>
-	| Record<string, unknown>
-	| null
-	| undefined;
+	AmplifyListType<TData> | Record<string, unknown> | null | undefined;
 
 function extractListData<TData extends IData = IData>(
 	result: IResultData<TData>,

@@ -1,6 +1,4 @@
-import "@testing-library/jest-dom";
-
-import { composeStories } from "@storybook/react";
+import { composeStories } from "@storybook/react-vite";
 import { render } from "@testing-library/react";
 import { string } from "yup";
 
@@ -82,7 +80,7 @@ describe("Form", () => {
 		const formProps = {
 			title: "Basic form",
 			initialValues: { test: "" },
-			onSubmit: jest.fn(),
+			onSubmit: vi.fn(),
 			validationSchema: { test: string().required("Test is required") },
 			children: <FormField name="test" />,
 		};

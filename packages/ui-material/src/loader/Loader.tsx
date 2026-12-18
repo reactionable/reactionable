@@ -3,7 +3,6 @@ import {
 	type ILoaderProps as ICoreLoaderProps,
 	type IUseLoaderProps as ICoreUseLoaderProps,
 	type IUseLoader,
-	keyFromSelector,
 	useLoader as useLoaderCore,
 	useTranslation,
 } from "@reactionable/core";
@@ -15,11 +14,7 @@ export type ILoaderProps = ICoreLoaderProps & {
 
 export const Loader = ({ overlay = true }: ILoaderProps): ReactElement => {
 	const { t } = useTranslation("common");
-	const spinnerElement = (
-		<CircularProgress
-			title={t(keyFromSelector(($) => $.Loading, { ns: "common" }))}
-		/>
-	);
+	const spinnerElement = <CircularProgress title={t(($) => $.Loading)} />;
 	if (!overlay) {
 		return spinnerElement;
 	}

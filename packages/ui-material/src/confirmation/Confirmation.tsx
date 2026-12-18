@@ -14,11 +14,10 @@ import {
 	type IConfirmationProps as ICoreConfirmationProps,
 	type IUseConfirmationProps as ICoreUseConfirmationProps,
 	type IUseConfirmationResult,
-	keyFromSelector,
 	useConfirmation as useConfirmationCore,
 	useTranslation,
 } from "@reactionable/core";
-import type { PropsWithChildren, ReactElement } from "react";
+import { type PropsWithChildren, type ReactElement, useRef } from "react";
 import Draggable from "react-draggable";
 
 import { Icon, type IIconProps } from "../icon/Icon";
@@ -26,12 +25,14 @@ import { Icon, type IIconProps } from "../icon/Icon";
 export type IConfirmationProps = ICoreConfirmationProps;
 
 function PaperComponent(props: PaperProps) {
+	const nodeRef = useRef<HTMLDivElement>(null);
 	return (
 		<Draggable
+			nodeRef={nodeRef}
 			handle="#draggable-dialog-title"
 			cancel={'[class*="MuiDialogContent-root"]'}
 		>
-			<Paper {...props} />
+			<Paper {...props} ref={nodeRef} />
 		</Draggable>
 	);
 }
@@ -57,17 +58,17 @@ export const Confirmation: ConfirmationComponent = ({
 			fullWidth
 		>
 			<DialogTitle style={{ cursor: "move" }} id="draggable-dialog-title">
-				{title || t(keyFromSelector(($) => $["Confirm ?"], { ns: "common" }))}
+				{title || t(($) => $["Confirm ?"])}
 			</DialogTitle>
 			<DialogContent>
 				<DialogContentText>{children}</DialogContentText>
 			</DialogContent>
 			<DialogActions>
 				<Button onClick={handleCancel} color="primary">
-					{t(keyFromSelector(($) => $.Cancel, { ns: "common" }))}
+					{t(($) => $.Cancel)}
 				</Button>
 				<Button onClick={handleOk} color="primary">
-					{t(keyFromSelector(($) => $.OK, { ns: "common" }))}
+					{t(($) => $.OK)}
 				</Button>
 			</DialogActions>
 		</Dialog>

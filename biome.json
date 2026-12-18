@@ -1,5 +1,5 @@
 {
-	"$schema": "https://biomejs.dev/schemas/latest/schema.json",
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
 	"vcs": {
 		"enabled": true,
 		"clientKind": "git",
@@ -25,7 +25,6 @@
 				"useButtonType": "off"
 			},
 			"correctness": {
-				"noComponentHookFactories": "off",
 				"useExhaustiveDependencies": "off",
 				"useHookAtTopLevel": "off"
 			}

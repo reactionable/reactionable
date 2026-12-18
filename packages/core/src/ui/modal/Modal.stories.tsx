@@ -37,6 +37,16 @@ export const BasicModal: Story = {
 	},
 };
 
+function ModalHook(props: IUseModalProps) {
+	const { openModal, modal } = useModal(props);
+	return (
+		<>
+			<Button onClick={() => openModal()}>Open modal</Button>
+			{modal}
+		</>
+	);
+}
+
 export const UseModalHook: StoryObj<IUseModalProps> = {
 	args: {
 		onHide: action("Modal closed"),
@@ -56,18 +66,9 @@ export const UseModalHook: StoryObj<IUseModalProps> = {
 		),
 	},
 	render: (props) => {
-		const ModalHook = () => {
-			const { openModal, modal } = useModal(props);
-			return (
-				<>
-					<Button onClick={() => openModal()}>Open modal</Button>
-					{modal}
-				</>
-			);
-		};
 		return (
 			<UIContextProvider {...useUIProviderProps()}>
-				<ModalHook />
+				<ModalHook {...props} />
 			</UIContextProvider>
 		);
 	},
@@ -105,6 +106,16 @@ export const ModalWithForm: StoryObj<typeof ModalForm<IFormValues, IFormData>> =
 		},
 	};
 
+function ModalFormHook(props: IUseModalFormProps<IFormValues, IFormData>) {
+	const { openModal, modal } = useModalForm(props);
+	return (
+		<>
+			<Button onClick={() => openModal()}>Open modal with form</Button>
+			{modal}
+		</>
+	);
+}
+
 export const UseModalFormHook: StoryObj<
 	IUseModalFormProps<IFormValues, IFormData>
 > = {
@@ -127,18 +138,9 @@ export const UseModalFormHook: StoryObj<
 		},
 	},
 	render: (props) => {
-		const ModalFormHook = () => {
-			const { openModal, modal } = useModalForm(props);
-			return (
-				<>
-					<Button onClick={() => openModal()}>Open modal with form</Button>
-					{modal}
-				</>
-			);
-		};
 		return (
 			<UIContextProvider {...useUIProviderProps()}>
-				<ModalFormHook />
+				<ModalFormHook {...props} />
 			</UIContextProvider>
 		);
 	},

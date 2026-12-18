@@ -32,15 +32,11 @@ export default defineConfig({
 				import.meta.dirname,
 				"packages/ui-material/src/index.ts",
 			),
-			"apollo-upload-client/UploadHttpLink.mjs": resolve(
-				import.meta.dirname,
-				"packages/graphql/test-mocks/UploadHttpLink.mock.ts",
-			),
 		},
 	},
 	test: {
 		coverage: {
-			include: ["packages/*/src/**/*.{ts,tsx,js,jsx}"],
+			include: ["**/src/**/*.{ts,tsx,js,jsx}"],
 			provider: "v8",
 		},
 		environment: "jsdom",

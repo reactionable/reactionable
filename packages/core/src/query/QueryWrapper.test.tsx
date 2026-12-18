@@ -1,6 +1,4 @@
-import "@testing-library/jest-dom";
-
-import { composeStories } from "@storybook/react";
+import { composeStories } from "@storybook/react-vite";
 import { render } from "@testing-library/react";
 
 import { i18nTestInstance } from "../testing/I18n";
@@ -21,7 +19,7 @@ describe("QueryWrapper", () => {
 	});
 
 	it("should render render children only when data is defined", async () => {
-		const children = jest.fn();
+		const children = vi.fn();
 
 		const data = "test";
 

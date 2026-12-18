@@ -1,5 +1,4 @@
-import type { QueryOptions } from "@apollo/client/core";
-import type { QueryHookOptions, QueryResult } from "@apollo/client/react";
+import type { ApolloClient, TypedDocumentNode } from "@apollo/client/core";
 import { useQuery as useQueryHook } from "@apollo/client/react";
 
 import {
@@ -12,17 +11,17 @@ import {
 export type IQueryOptions<
 	TVariables extends IVariables = IVariables,
 	TData = IData,
-> = Omit<QueryOptions<TVariables, TData>, "query">;
+> = Omit<ApolloClient.QueryOptions<TData, TVariables>, "query">;
 
 export type IQueryHookOptions<
 	TData = IData,
 	TVariables extends IVariables = IVariables,
-> = Omit<QueryHookOptions<TData, TVariables>, "query">;
+> = useQueryHook.Options<TData, TVariables>;
 
 export type IUseQueryResult<
 	TData = IData,
 	TVariables extends IVariables = IVariables,
-> = Omit<QueryResult<TData, TVariables>, "data"> & {
+> = Omit<useQueryHook.Result<TData, TVariables>, "data"> & {
 	data: TData | undefined;
 };
 
@@ -31,18 +30,16 @@ export function useQuery<
 	TVariables extends IVariables = IVariables,
 >(
 	query: string,
-	options?: IQueryHookOptions<TData, TVariables>,
+	...options: Record<never, never> extends TVariables
+		? [options?: IQueryHookOptions<TData, TVariables>]
+		: [options: IQueryHookOptions<TData, TVariables>]
 ): IUseQueryResult<TData, TVariables> {
-	const gqlQuery = stringToGQL(query);
-	const useQueryFn = useQueryHook as unknown as (
-		query: unknown,
-		options?: IQueryHookOptions<TData, TVariables>,
-	) => QueryResult<TData, TVariables>;
-	const { data, error, ...result } = useQueryFn(gqlQuery, options);
+	const gqlQuery: TypedDocumentNode<TData, TVariables> = stringToGQL(query);
+	const { data, error, ...result } = useQueryHook(gqlQuery, ...options);
 
 	return {
 		data: !result.loading && !error ? extractGqlData<TData>(data) : undefined,
-		error: error ? error : undefined,
+		error,
 		...result,
 	};
 }

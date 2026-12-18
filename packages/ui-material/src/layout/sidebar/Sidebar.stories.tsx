@@ -5,7 +5,6 @@ import Button from "@mui/material/Button";
 import Paper from "@mui/material/Paper";
 import {
 	generatePath,
-	keyFromSelector,
 	useRouteMatch,
 	useTranslation,
 } from "@reactionable/core";
@@ -33,18 +32,16 @@ const SampleComponent: FC = () => {
 	setNavItems([
 		{
 			href: generatePath(`${match.path}/sample`, match.params),
-			title: t(
-				keyFromSelector(($) => $["Go to sample page"], { ns: "common" }),
-			),
+			title: t(($) => $["Go to sample page"]),
 			icon: SaveIcon,
-			children: t(keyFromSelector(($) => $.Sample, { ns: "common" })),
+			children: t(($) => $.Sample),
 		},
 	]);
 	return (
 		<>
 			<Toolbar />
 			<Paper elevation={3}>
-				<Box p={2}>
+				<Box sx={{ p: 2 }}>
 					<h1>Hello, world!</h1>
 					<p>
 						<b>Lorem Ipsum</b> is simply dummy text of the printing and

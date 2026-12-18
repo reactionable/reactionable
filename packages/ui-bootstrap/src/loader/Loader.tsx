@@ -2,7 +2,6 @@ import {
 	type ILoaderProps as ICoreLoaderProps,
 	type IUseLoaderProps as ICoreUseLoaderProps,
 	type IUseLoader,
-	keyFromSelector,
 	useLoader as useLoaderCore,
 	useTranslation,
 } from "@reactionable/core";
@@ -17,9 +16,7 @@ export const Loader = ({ overlay = true }: ILoaderProps): ReactElement => {
 	const { t } = useTranslation("common");
 	const spinnerElement = (
 		<Spinner animation="grow" role="status" variant="primary">
-			<span className="sr-only">
-				{t(keyFromSelector(($) => $.Loading, { ns: "common" }))}
-			</span>
+			<span className="sr-only">{t(($) => $.Loading)}</span>
 		</Spinner>
 	);
 	if (!overlay) {
