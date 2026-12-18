@@ -12,7 +12,7 @@ import enIdentity from "./locales/en/identity.json";
 import frCommon from "./locales/fr/common.json";
 import frIdentity from "./locales/fr/identity.json";
 
-const builtInResources: Resource = {
+const builtInResources = {
 	en: {
 		common: enCommon,
 		identity: enIdentity,
@@ -21,16 +21,24 @@ const builtInResources: Resource = {
 		common: frCommon,
 		identity: frIdentity,
 	},
-};
+} satisfies Resource;
+
+declare module "i18next" {
+	interface ResourceNamespaceMap {
+		common: typeof builtInResources.en.common;
+		identity: typeof builtInResources.en.identity;
+	}
+}
 
 const defaultOptions = {
 	debug: false,
 	enableSelector: "optimize" as const,
 	interpolation: {
-		escapeValue: false, // react already safes from xss
+		escapeValue: false,
 	},
 	defaultNS: defaultNamespace,
 	returnNull: false,
+	returnEmptyString: true,
 };
 
 export { keyFromSelector } from "i18next";
@@ -66,32 +74,28 @@ export async function initializeI18n(
 ): Promise<I18nType> {
 	const { resources: userResources, ...initOptions } = options;
 	const resources = mergeResources(
-		builtInResources as ResourceTree,
-		(userResources ?? {}) as ResourceTree,
+		builtInResources,
+		userResources ?? {},
 	) as Resource;
 
 	const resourcesLanguages = Object.keys(resources);
-	const supportedLngs = [
-		initOptions.lng,
-		initOptions.fallbackLng,
-		...resourcesLanguages,
-	]
-		.filter((language) => !!language)
-		.filter((value, index, self) => self.indexOf(value) === index) as string[];
+	const supportedLngs = new Set(
+		[initOptions.lng, initOptions.fallbackLng, ...resourcesLanguages]
+			.flat()
+			.filter(
+				(language): language is string =>
+					typeof language === "string" && language.length > 0,
+			),
+	);
 
 	await i18n
-		// detect user language
-		// learn more: https://github.com/i18next/i18next-browser-languageDetector
 		.use(LanguageDetector)
-		// pass the i18n instance to react-i18next.
 		.use(initReactI18next)
-		// init i18next
-		// for all options read: https://www.i18next.com/overview/configuration-options
 		.init({
 			...defaultOptions,
 			fallbackLng: resourcesLanguages[0] ?? undefined,
 			resources,
-			supportedLngs,
+			supportedLngs: [...supportedLngs],
 			...initOptions,
 		});
 	return i18n;

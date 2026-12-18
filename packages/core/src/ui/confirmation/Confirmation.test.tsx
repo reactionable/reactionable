@@ -1,6 +1,4 @@
-import "@testing-library/jest-dom";
-
-import { composeStories } from "@storybook/react";
+import { composeStories } from "@storybook/react-vite";
 import { fireEvent, render } from "@testing-library/react";
 
 import { i18nTestInstance } from "../../testing/I18n";

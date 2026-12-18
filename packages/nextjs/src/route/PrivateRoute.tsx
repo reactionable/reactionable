@@ -1,5 +1,4 @@
 import {
-	keyFromSelector,
 	useIdentityContext,
 	useTranslation,
 	useUIContext,
@@ -16,13 +15,7 @@ import {
 export function UnauthorizedComponent(): ReactElement | null {
 	const { t } = useTranslation("identity");
 	const { errorAlert } = useUIContext().useErrorAlert({
-		error: new Error(
-			t(
-				keyFromSelector(($) => $["You are not allowed to reach this page"], {
-					ns: "identity",
-				}),
-			),
-		),
+		error: new Error(t(($) => $["You are not allowed to reach this page"])),
 	});
 	return errorAlert;
 }

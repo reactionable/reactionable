@@ -6,12 +6,14 @@ import {
 	type ForwardedRef,
 	forwardRef,
 	type ReactElement,
+	type ReactNode,
 } from "react";
 
 import type { IRouteMatchParams } from "./Route";
 
 export type IRouterLinkProps<Props extends object = object> = Partial<Props> & {
 	href?: string;
+	children?: ReactNode;
 	ref?: ForwardedRef<HTMLAnchorElement>;
 	// biome-ignore lint: the router link component must accept framework-specific props.
 	Component: ElementType<any>;
@@ -74,7 +76,7 @@ const normalizePath = (path: string): string => {
 	return normalizedPath;
 };
 
-type PathGenerator = PathFunction<object>;
+type PathGenerator = PathFunction<IRouteMatchParams>;
 
 const cache = new Map<string, PathGenerator>();
 const cacheLimit = 10000;
@@ -101,7 +103,7 @@ export function generatePath(
 	pattern: string,
 	...params: IRouteMatchParams[]
 ): string {
-	const parsedParams: Record<string, unknown> = {};
+	const parsedParams: IRouteMatchParams = {};
 	for (const current of params) {
 		Object.assign(parsedParams, current);
 	}

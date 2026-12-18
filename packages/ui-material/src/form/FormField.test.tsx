@@ -9,7 +9,7 @@ import { Form } from "./Form";
 const formProps = {
 	title: "Basic form",
 	initialValues: { test: "" },
-	onSubmit: jest.fn(),
+	onSubmit: vi.fn(),
 	validationSchema: { test: string().required("Test is required") },
 };
 

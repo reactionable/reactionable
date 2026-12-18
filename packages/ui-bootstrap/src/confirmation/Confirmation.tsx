@@ -5,7 +5,6 @@ import {
 	type IConfirmationProps as ICoreConfirmationProps,
 	type IUseConfirmationProps as ICoreUseConfirmationProps,
 	type IUseConfirmationResult,
-	keyFromSelector,
 	useConfirmation as useConfirmationCore,
 	useTranslation,
 } from "@reactionable/core";
@@ -36,16 +35,16 @@ export const Confirmation: ConfirmationComponent = ({
 		>
 			<Modal.Header closeButton>
 				<Modal.Title id="contained-modal-title-vcenter">
-					{title || t(keyFromSelector(($) => $["Confirm ?"], { ns: "common" }))}
+					{title || t(($) => $["Confirm ?"])}
 				</Modal.Title>
 			</Modal.Header>
 			<Modal.Body>{children}</Modal.Body>
 			<Modal.Footer>
 				<Button variant="outline-primary" onClick={handleCancel}>
-					{t(keyFromSelector(($) => $.Cancel, { ns: "common" }))}
+					{t(($) => $.Cancel)}
 				</Button>
 				<Button variant="primary" onClick={handleOk}>
-					{t(keyFromSelector(($) => $.OK, { ns: "common" }))}
+					{t(($) => $.OK)}
 				</Button>
 			</Modal.Footer>
 		</Modal>

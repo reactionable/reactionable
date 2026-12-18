@@ -23,26 +23,24 @@ export const BasicRouterContextProvider: StoryObj<
 	),
 };
 
-export const UseRouter: StoryObj<typeof useRouter> = {
-	render: () => {
-		const RouterInfos = () => {
-			const router = useRouter();
-			return (
-				<dl>
-					<dt>Match</dt>
-					<dd>
-						<code>
-							<pre>{JSON.stringify(router.match, null, 2)}</pre>
-						</code>
-					</dd>
-				</dl>
-			);
-		};
+function RouterInfos() {
+	const router = useRouter();
+	return (
+		<dl>
+			<dt>Match</dt>
+			<dd>
+				<code>
+					<pre>{JSON.stringify(router.match, null, 2)}</pre>
+				</code>
+			</dd>
+		</dl>
+	);
+}
 
-		return (
-			<RouterContextProvider {...useRouterProviderProps()}>
-				<RouterInfos />
-			</RouterContextProvider>
-		);
-	},
+export const UseRouter: StoryObj<typeof useRouter> = {
+	render: () => (
+		<RouterContextProvider {...useRouterProviderProps()}>
+			<RouterInfos />
+		</RouterContextProvider>
+	),
 };

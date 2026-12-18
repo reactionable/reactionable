@@ -6,7 +6,7 @@ import {
 } from "react";
 
 import { type IError, printError } from "../../error/IError";
-import { keyFromSelector, useTranslation } from "../../i18n/I18n";
+import { useTranslation } from "../../i18n/I18n";
 import { type INotificationProps, Notification } from "./Notification";
 
 export type IErrorNotificationProps = INotificationProps & {
@@ -47,9 +47,7 @@ export function useErrorNotification<
 	>(undefined);
 	const { t } = useTranslation("common");
 	if (!title) {
-		title = t(
-			keyFromSelector(($) => $["An error has occured"], { ns: "common" }),
-		);
+		title = t(($) => $["An error has occured"]);
 	}
 
 	if (!Component) {

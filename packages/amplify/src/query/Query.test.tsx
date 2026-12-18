@@ -15,7 +15,7 @@ const testQuery = `query Test() {
     test() { }
 }`;
 
-const graphqlSpy = jest.spyOn(GraphQLAPI, "graphql");
+const graphqlSpy = vi.spyOn(GraphQLAPI, "graphql");
 
 describe("Query", () => {
 	beforeEach(() => {

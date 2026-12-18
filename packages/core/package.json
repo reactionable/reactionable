@@ -23,7 +23,7 @@
 		"build": "npm run build:pre && npm run build:cjs && npm run build:esm",
 		"build:ci": "npm run build:pre && npm run build:cjs && npm run build:esm",
 		"build:clean": "rimraf lib",
-		"build:barrelsby": "npm exec barrelsby -- --noHeader -d src --exclude \".+\\.test\\..+\" --exclude \".+\\.stories\\..+\" --exclude \".+/__mocks__/.+\" --delete -q && npm exec prettier -- --write src/index.ts",
+		"build:barrelsby": "barrelsby --noHeader -d src --exclude \".+\\.test\\..+\" --exclude \".+\\.stories\\..+\" --exclude \".+/__mocks__/.+\" --delete -q && biome format --write src/index.ts",
 		"build:cjs": "mkdir -p lib/cjs && echo '{\"type\": \"commonjs\"}' > lib/cjs/package.json && tsc --pretty -p tsconfig.build.json --module commonjs --outDir lib/cjs/",
 		"build:esm": "mkdir -p lib/esm && echo '{\"type\": \"module\"}' > lib/esm/package.json && tsc --pretty -p tsconfig.build.json --module esnext --outDir lib/esm/",
 		"build:docs": "typedoc --tsconfig tsconfig.build.json",
@@ -42,6 +42,9 @@
 	],
 	"author": "ESCEMI <developer@escemi.com>",
 	"license": "MIT",
+	"engines": {
+		"node": ">=22.12.0"
+	},
 	"bugs": {
 		"url": "https://github.com/reactionable/reactionable/issues"
 	},
@@ -52,11 +55,11 @@
 	},
 	"dependencies": {
 		"formik": "^2.4.9",
-		"i18next": "^27.1.3",
-		"i18next-browser-languagedetector": "^8.3.0",
+		"i18next": "^27.2.15",
+		"i18next-browser-languagedetector": "^8.3.2",
 		"path-to-regexp": "^9.0.1",
 		"react-fast-compare": "^3.2.4",
-		"react-i18next": "^18.0.2",
+		"react-i18next": "^18.0.3",
 		"yup": "^1.7.1"
 	},
 	"publishConfig": {

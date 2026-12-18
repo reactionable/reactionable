@@ -6,20 +6,23 @@ import * as FormStories from "./Form.stories";
 <Title>Form</Title>
 
 <Subtitle>Definition</Subtitle>
-Form component helps to render Form and fields, manage form state and validation. It is based on [Formik](https://formik.org/")
-and [Yup](https://github.com/jquense/yup) for validation.
+The form uses [Formik](https://formik.org/) to manage field values and [Yup](https://github.com/jquense/yup) for validation.
 
 <Subtitle>Usage</Subtitle>
-How to render a form (template):
+This example uses the Material UI components.
 
 ```tsx
-import { Form } from "@reactionable/ui-material/lib/form/Form";
-import { FormField } from "@reactionable/ui-material/lib/form/FormField";
-import { ... } from 'yup';
+import { Form, FormField } from "@reactionable/ui-material";
+import { string } from "yup";
 
-const MyForm = (): ReactElement => (
-  <Form {...formProps}>
-    <FormField {...formFieldProps} />
+const MyForm = () => (
+  <Form
+    initialValues={{ name: "" }}
+    validationSchema={{ name: string().required() }}
+    onSubmit={async (values) => values}
+    submitButton
+  >
+    <FormField name="name" label="Name" required />
   </Form>
 );
 ```

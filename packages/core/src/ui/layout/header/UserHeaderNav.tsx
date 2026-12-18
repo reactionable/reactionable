@@ -7,7 +7,7 @@ import {
 	useEffect,
 } from "react";
 
-import { keyFromSelector, useTranslation } from "../../../i18n/I18n";
+import { useTranslation } from "../../../i18n/I18n";
 import { useIdentityContext } from "../../../identity/Identity";
 import { NavItem } from "../../../nav/NavItem";
 import { useRouterContext } from "../../../router/useRouterContext";
@@ -41,7 +41,7 @@ export const AccountLink = forwardRef(function AccountLink<
 	};
 
 	const linkComponentProps = {
-		children: t(keyFromSelector(($) => $["My account"], { ns: "identity" })),
+		children: t(($) => $["My account"]),
 		...props,
 	} as LinkProps;
 
@@ -67,7 +67,7 @@ export function LogoutLink<LinkProps extends ILinkProps = ILinkProps>({
 	const { useLoader, useErrorNotification } = useUIContext();
 	const { loader, setLoading } = useLoader({ loading: false });
 	const { errorNotification, setErrorNotification } = useErrorNotification({
-		title: t(keyFromSelector(($) => $["Log out"], { ns: "identity" })),
+		title: t(($) => $["Log out"]),
 	});
 	const { useLink } = useUIContext();
 
@@ -88,7 +88,7 @@ export function LogoutLink<LinkProps extends ILinkProps = ILinkProps>({
 	};
 
 	const linkComponentProps = {
-		children: t(keyFromSelector(($) => $["Log out"], { ns: "identity" })),
+		children: t(($) => $["Log out"]),
 		onClick: handleLogout,
 		...props,
 	} as LinkProps;
@@ -146,9 +146,7 @@ export function UserUnloggedHeaderNav<
 	const { useLink } = useUIContext();
 
 	const { modal, openModal } = useModal({
-		title: t(
-			keyFromSelector(($) => $["Sign In / Sign Up"], { ns: "identity" }),
-		),
+		title: t(($) => $["Sign In / Sign Up"]),
 		body: <AuthComponent />,
 	});
 
@@ -163,9 +161,7 @@ export function UserUnloggedHeaderNav<
 	}
 
 	const linkComponentProps = {
-		children: t(
-			keyFromSelector(($) => $["Sign In / Sign Up"], { ns: "identity" }),
-		),
+		children: t(($) => $["Sign In / Sign Up"]),
 		// biome-ignore lint: the click handler intentionally ignores the DOM event payload.
 		onClick: (event: ReactMouseEvent<HTMLAnchorElement, MouseEvent>) =>
 			openModal(),

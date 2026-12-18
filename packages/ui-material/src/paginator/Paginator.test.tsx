@@ -1,5 +1,5 @@
 import { i18nTestInstance } from "@reactionable/core";
-import { composeStories } from "@storybook/react";
+import { composeStories } from "@storybook/react-vite";
 import { render } from "@testing-library/react";
 import { Paginator } from "./Paginator";
 import * as stories from "./Paginator.stories";
@@ -21,7 +21,7 @@ describe("Paginator", () => {
 		const currentPage = 1;
 		const totalCount = 10;
 		const perPage = 2;
-		const onChange = jest.fn();
+		const onChange = vi.fn();
 		const result = render(
 			<Paginator
 				currentPage={currentPage}

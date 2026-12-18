@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
-import type { AnchorHTMLAttributes, DetailedHTMLProps } from "react";
+import type { ComponentProps } from "react";
 
 import { TestWrapper } from "../testing/TestWrapper";
-import { LinkAnchor } from "../ui/link/Link";
+import { type ILinkProps, LinkAnchor } from "../ui/link/Link";
 import { useUIContext } from "../ui/UI";
 import { RouterLink } from "./RouterLink";
 
@@ -28,30 +28,21 @@ export const BasicRouterLink: Story = {
 	),
 };
 
-export const RouterLinkCustomComponent: Story = {
-	args: {
-		href: "/test",
-		children: "Test",
-	},
-	render: (props) => {
-		const CustomComponent = ({
-			children,
-			...props
-		}: DetailedHTMLProps<
-			AnchorHTMLAttributes<HTMLAnchorElement>,
-			HTMLAnchorElement
-		>) => (
-			<a {...props} className="custom-component">
-				<b>{children}</b>
-			</a>
-		);
+function CustomAnchor({ children, ...props }: ComponentProps<"a">) {
+	return (
+		<a {...props} className="custom-component">
+			<b>{children}</b>
+		</a>
+	);
+}
 
-		return (
-			<TestWrapper>
-				<RouterLink {...props} Component={CustomComponent} />
-			</TestWrapper>
-		);
-	},
+function ContextLink(props: ILinkProps) {
+	return useUIContext().useLink(props);
+}
+
+export const RouterLinkCustomComponent: Story = {
+	...BasicRouterLink,
+	args: { ...BasicRouterLink.args, Component: CustomAnchor },
 };
 
 export const BasicLinkInRouterLink: Story = {
@@ -59,52 +50,20 @@ export const BasicLinkInRouterLink: Story = {
 		href: "/test",
 		children: "Test",
 	},
-	render: ({ href, children }) => {
-		const LinkComponent = () => {
-			return useUIContext().useLink({
-				children: <>{children}</>,
-				href: `${href}`,
-			});
-		};
-
-		return (
-			<TestWrapper>
-				<LinkComponent />
-			</TestWrapper>
-		);
-	},
+	render: ({ href, children }) => (
+		<TestWrapper>
+			<ContextLink href={href}>{children}</ContextLink>
+		</TestWrapper>
+	),
 };
 
 export const RouterLinkCustomComponentInRouterLink: Story = {
-	args: {
-		href: "/test",
-		children: "Test",
-	},
-	render: ({ href, children }) => {
-		const CustomComponent = ({
-			children,
-			...props
-		}: DetailedHTMLProps<
-			AnchorHTMLAttributes<HTMLAnchorElement>,
-			HTMLAnchorElement
-		>) => (
-			<a {...props} className="custom-component">
-				<b>{children}</b>
-			</a>
-		);
-
-		const LinkComponent = () => {
-			return useUIContext().useLink({
-				children: <>{children}</>,
-				href: `${href}`,
-				Component: CustomComponent,
-			});
-		};
-
-		return (
-			<TestWrapper>
-				<LinkComponent />
-			</TestWrapper>
-		);
-	},
+	args: BasicLinkInRouterLink.args,
+	render: ({ href, children }) => (
+		<TestWrapper>
+			<ContextLink href={href} Component={CustomAnchor}>
+				{children}
+			</ContextLink>
+		</TestWrapper>
+	),
 };

@@ -16,6 +16,7 @@ export async function i18nTestInstance(): Promise<I18nType> {
 			},
 		},
 		fallbackLng: "en",
+		returnEmptyString: true,
 		lng: "en",
 		defaultNS: "common",
 		ns: ["common", "identity"],

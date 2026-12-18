@@ -28,6 +28,19 @@ export type INavItemsContextProviderResult<
 	NavItemsContextProvider: INavItemsContextProvider<NavItemsProps>;
 };
 
+function NavItemsContextProvider<
+	NavItemsProps extends INavItemsProps<INavItemProps>,
+>(
+	NavItemsContext: Context<INavItemsProviderProps<NavItemsProps>>,
+	{
+		children,
+		...props
+	}: PropsWithChildren<Partial<INavItemsProviderProps<NavItemsProps>>>,
+): ReactElement {
+	const value = useNavItemsProviderProps<NavItemsProps>(props);
+	return <NavItemsContext value={value}>{children}</NavItemsContext>;
+}
+
 export function createNavItemsContextProvider<
 	NavItemsProps extends INavItemsProps<INavItemProps>,
 >(
@@ -48,19 +61,12 @@ export function createNavItemsContextProvider<
 			navItemsProviderProps,
 		);
 
-	const NavItemsContextProvider = ({
-		children,
-		...props
-	}: PropsWithChildren<
-		Partial<INavItemsProviderProps<NavItemsProps>>
-	>): ReactElement => {
-		const value = useNavItemsProviderProps(props);
-		return (
-			<NavItemsContext.Provider value={value}>
-				{children}
-			</NavItemsContext.Provider>
-		);
+	return {
+		NavItemsContext,
+		useNavItemsContext,
+		NavItemsContextProvider: (NavItemsContextProvider<NavItemsProps>).bind(
+			null,
+			NavItemsContext,
+		),
 	};
-
-	return { NavItemsContext, useNavItemsContext, NavItemsContextProvider };
 }

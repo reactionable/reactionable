@@ -23,7 +23,7 @@
 		"build": "npm run build:pre && npm run build:cjs && npm run build:esm",
 		"build:ci": "npm run build:pre && npm run build:cjs && npm run build:esm",
 		"build:clean": "rimraf lib",
-		"build:barrelsby": "npm exec barrelsby -- --noHeader -d src --exclude \".+\\.test\\..+\" --exclude \".+\\.stories\\..+\" --exclude \".+/__mocks__/.+\" --delete -q && npm exec prettier -- --write src/index.ts",
+		"build:barrelsby": "barrelsby --noHeader -d src --exclude \".+\\.test\\..+\" --exclude \".+\\.stories\\..+\" --exclude \".+/__mocks__/.+\" --delete -q && biome format --write src/index.ts",
 		"build:cjs": "mkdir -p lib/cjs && echo '{\"type\": \"commonjs\"}' > lib/cjs/package.json && tsc --pretty -p tsconfig.build.json --module commonjs --outDir lib/cjs/",
 		"build:esm": "mkdir -p lib/esm && echo '{\"type\": \"module\"}' > lib/esm/package.json && tsc --pretty -p tsconfig.build.json --module esnext --outDir lib/esm/",
 		"build:docs": "typedoc --tsconfig tsconfig.build.json",
@@ -52,10 +52,10 @@
 		"@emotion/react": "^11.14.0",
 		"@emotion/styled": "^11.14.1",
 		"@mui/icons-material": "^9.6.0",
-		"@mui/material": "^9.5.0",
-		"@mui/system": "^9.5.0",
+		"@mui/material": "^9.6.0",
+		"@mui/system": "^9.6.0",
 		"@reactionable/core": "^1.0.3",
-		"react-draggable": "^4.7.2"
+		"react-draggable": "^5.0.0"
 	},
 	"publishConfig": {
 		"access": "public"

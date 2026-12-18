@@ -4,11 +4,13 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 # **`@reactionable/graphql`**
 
-## Backend package for [AWS GraphQL](https://docs.graphql.aws/) integration
+## GraphQL integration with [Apollo Client](https://www.apollographql.com/docs/react/)
+
+For server-side rendering, use Node.js 22.13 or later in the 22.x line, 24.x, or 26 and later. The upload link uses the native `fetch`, `File`, and `FormData` APIs.
 
 <br />
 
-### [📖 Typescript documentation](../docs/graphql/)
+### [📖 TypeScript documentation](./docs/graphql/)
 
 <br />
 
@@ -44,7 +46,7 @@ pnpm add @reactionable/graphql
 
 ```tsx
 import { App } from "@reactionable/core";
-import { GraphqlProvider } from "@reactionable/graphql/lib/Client";
+import { GraphqlProvider } from "@reactionable/graphql";
 import { ReactElement } from "react";
 
 const graphqlUri = "http://localhost/graphql";
@@ -63,7 +65,7 @@ export default MyApp;
 
 ```tsx
 import { App } from "@reactionable/core";
-import { GraphqlProvider } from "@reactionable/graphql/lib/Client";
+import { GraphqlProvider } from "@reactionable/graphql";
 import { ReactElement } from "react";
 
 const graphqlUri = "http://localhost/graphql";

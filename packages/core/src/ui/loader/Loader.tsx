@@ -4,7 +4,7 @@ import type {
 	PropsWithChildren,
 } from "react";
 
-import { keyFromSelector, useTranslation } from "../../i18n/I18n";
+import { useTranslation } from "../../i18n/I18n";
 import { withSuspense } from "../suspense/Suspense";
 
 export type ILoaderProps = Record<string, unknown>;
@@ -12,7 +12,7 @@ export type LoaderComponent = ComponentType<ILoaderProps>;
 
 export const Loader: LoaderComponent = () => {
 	const { t } = useTranslation("common");
-	return <>{t(keyFromSelector(($) => $.Loading, { ns: "common" }))}</>;
+	return <>{t(($) => $.Loading)}</>;
 };
 
 export function lazyLoad<Component extends ComponentType = ComponentType>(

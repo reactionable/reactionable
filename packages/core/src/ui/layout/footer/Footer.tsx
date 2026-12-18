@@ -5,7 +5,7 @@ import type {
 	ReactNode,
 } from "react";
 
-import { keyFromSelector, useTranslation } from "../../../i18n/I18n";
+import { useTranslation } from "../../../i18n/I18n";
 
 export interface IFooterProps {
 	brand?: ReactNode | string;
@@ -40,8 +40,7 @@ export function CopyrightFooter<
 	const currentYear = new Date().getFullYear();
 	return (
 		<>
-			{t(keyFromSelector(($) => $.Copyright, { ns: "common" }))} &copy;{" "}
-			{currentYear} {brand}
+			{t(($) => $.Copyright)} &copy; {currentYear} {brand}
 		</>
 	);
 }
@@ -50,23 +49,12 @@ export const SponsorFooter = (): ReactElement => {
 	const { t } = useTranslation("common");
 	return (
 		<>
-			<span
-				title={t(keyFromSelector(($) => $["Powered by"], { ns: "common" }))}
-			>
-				{t(keyFromSelector(($) => $["⚡ by"], { ns: "common" }))}
-			</span>
+			<span title={t(($) => $["Powered by"])}>{t(($) => $["⚡ by"])}</span>
 			<a
 				href="https://reactionable.github.io/reactionable/"
 				rel="noreferrer"
 				target="_blank"
-				title={t(
-					keyFromSelector(
-						($) => $["Reactionable - An effective toolkit for React"],
-						{
-							ns: "common",
-						},
-					),
-				)}
+				title={t(($) => $["Reactionable - An effective toolkit for React"])}
 			>
 				Reactionable
 			</a>

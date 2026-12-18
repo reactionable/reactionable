@@ -2,6 +2,12 @@ import i18n from "i18next";
 
 import { initializeI18n } from "./I18n";
 
+declare module "i18next" {
+	interface ResourceNamespaceMap {
+		new: { New: string };
+	}
+}
+
 describe("I18n", () => {
 	describe("initializeI18n", () => {
 		it("should retrieve the initialized I18n instance", async () => {
@@ -27,21 +33,22 @@ describe("I18n", () => {
 		it("should load the built-in resources translations", async () => {
 			const i18nInstance = await initializeI18n();
 			await i18nInstance.changeLanguage("fr");
-			const translation = i18nInstance.t("Cancel");
+			const translation = i18nInstance.t(($) => $.Cancel);
 			expect(translation).toEqual("Annuler");
 		});
 
 		it("should load the given resources translations", async () => {
 			const overrideTranslation = "Annuler !";
 			const i18nInstance = await initializeI18n({
-				resources: { fr: { common: { Cancel: overrideTranslation } } },
+				resources: { fr: { common: { Cancel: overrideTranslation, OK: "" } } },
 			});
 
 			await i18nInstance.changeLanguage("fr");
-			const overridedTranslation = i18nInstance.t("Cancel");
+			const overridedTranslation = i18nInstance.t(($) => $.Cancel);
 			expect(overridedTranslation).toEqual(overrideTranslation);
+			expect(i18nInstance.t(($) => $.OK)).toBe("");
 
-			const unchangedTranslation = i18nInstance.t("Powered by");
+			const unchangedTranslation = i18nInstance.t(($) => $["Powered by"]);
 			expect(unchangedTranslation).toEqual("Propulsé par");
 		});
 
@@ -52,7 +59,7 @@ describe("I18n", () => {
 			});
 
 			await i18nInstance.changeLanguage("fr");
-			const overridedTranslation = i18nInstance.t("New", {
+			const overridedTranslation = i18nInstance.t(($) => $.New, {
 				ns: "new",
 			});
 			expect(overridedTranslation).toEqual(newTranslation);
@@ -66,7 +73,7 @@ describe("I18n", () => {
 			const i18nInstance = await initializeI18n();
 
 			await i18nInstance.changeLanguage("fr");
-			expect(i18nInstance.t("Cancel")).toEqual("Annuler");
+			expect(i18nInstance.t(($) => $.Cancel)).toEqual("Annuler");
 		});
 	});
 });

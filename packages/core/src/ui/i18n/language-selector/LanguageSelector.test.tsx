@@ -1,4 +1,4 @@
-import { composeStories } from "@storybook/react";
+import { composeStories } from "@storybook/react-vite";
 import { fireEvent, render } from "@testing-library/react";
 import { i18nTestInstance } from "../../../testing/I18n";
 import { LanguageSelectorComponent } from "./LanguageSelector";
@@ -15,7 +15,7 @@ describe("LanguageSelector", () => {
 				<LanguageSelectorComponent
 					current="en"
 					languages={["en"]}
-					onSelectLanguage={jest.fn()}
+					onSelectLanguage={vi.fn()}
 				/>,
 			);
 			expect(result).toBeTruthy();
@@ -26,7 +26,7 @@ describe("LanguageSelector", () => {
 				<LanguageSelectorComponent
 					current="en"
 					languages={["en"]}
-					onSelectLanguage={jest.fn()}
+					onSelectLanguage={vi.fn()}
 				/>,
 			);
 			expect(result).toBeTruthy();
@@ -36,7 +36,7 @@ describe("LanguageSelector", () => {
 		});
 
 		it("should handle language change", async () => {
-			const onChange = jest.fn();
+			const onChange = vi.fn();
 
 			const result = render(
 				<LanguageSelectorComponent

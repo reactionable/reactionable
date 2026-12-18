@@ -4,11 +4,13 @@ import { Meta } from "@storybook/addon-docs/blocks";
 
 # **`@reactionable/core`**
 
-## Main package of Reactionnable
+## Main package of Reactionable
+
+Core requires React and React DOM 19. For server-side rendering, use Node.js 22.12 or later.
 
 <br />
 
-### [📖 Typescript documentation](../docs/core/)
+### [📖 TypeScript documentation](./docs/core/)
 
 <br />
 
@@ -71,6 +73,8 @@ initializeI18n({ resources });
 ```ts
 import "./i18n/i18n";
 ```
+
+Use translation selectors such as `t(($) => $.Cancel)` for the built-in keys. To use a custom namespace with TypeScript, extend the [i18next resource map](https://www.i18next.com/typescript/selector-api).
 
 #### Setup App
 

@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { type ComponentProps, useEffect } from "react";
+import type { ComponentProps } from "react";
 
 import {
+	IdentityContextProvider,
 	type IUser,
-	useIdentityContext,
-	withIdentityContext,
+	useIdentityProviderProps,
 } from "../../../identity/Identity";
 import { Header } from "./Header";
 
@@ -47,27 +47,18 @@ export const HeaderWithIdentity: StoryObj<
 			},
 		},
 	},
-	render: ({ user, ...props }) => {
-		const useFetchUser = () => ({
-			loading: false,
-			data: user,
-			refetch: () => null,
-		});
-
-		return withIdentityContext(
-			() => {
-				const { setUser } = useIdentityContext();
-
-				useEffect(() => {
-					setUser(user);
-				}, [user]);
-
-				return <Header {...props} />;
-			},
-			{
+	render: ({ user, ...props }) => (
+		<IdentityContextProvider
+			{...useIdentityProviderProps({
 				identityProvider: "storybook",
-				useFetchUser,
-			},
-		);
-	},
+				useFetchUser: () => ({
+					loading: false,
+					data: user,
+					refetch: () => null,
+				}),
+			})}
+		>
+			<Header {...props} />
+		</IdentityContextProvider>
+	),
 };

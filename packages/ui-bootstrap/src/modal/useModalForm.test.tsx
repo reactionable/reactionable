@@ -9,9 +9,9 @@ describe("useModalForm", () => {
 	beforeAll(i18nTestInstance);
 
 	it("should render without crashing", () => {
-		const onHide = jest.fn();
-		const onSubmit = jest.fn();
-		const onSuccess = jest.fn();
+		const onHide = vi.fn();
+		const onSubmit = vi.fn();
+		const onSuccess = vi.fn();
 
 		const { result } = renderHook(() =>
 			useModalForm({

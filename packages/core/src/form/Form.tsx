@@ -28,9 +28,7 @@ export type IOnSubmitForm<
 
 export type IFormValue = string | boolean | File;
 export type IComposedFormValues =
-	| IFormValue
-	| Array<IFormValue>
-	| { [key: string]: IFormValue };
+	IFormValue | Array<IFormValue> | { [key: string]: IFormValue };
 export type INestedFormValues =
 	| IComposedFormValues
 	| Array<IComposedFormValues>

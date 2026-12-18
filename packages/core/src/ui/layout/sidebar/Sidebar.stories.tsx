@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 import type { FC } from "react";
 
-import { keyFromSelector, useTranslation } from "../../../i18n/I18n";
+import { useTranslation } from "../../../i18n/I18n";
 import { generatePath } from "../../../router/RouterLink";
 import { useRouteMatch } from "../../../router/useRouteMatch";
 import { UIContextProvider, useUIProviderProps } from "../../UI";
@@ -24,7 +24,7 @@ const SampleComponent: FC = () => {
 	setNavItems([
 		{
 			href: generatePath(`${match.path}/sample`, match.params),
-			children: t(keyFromSelector(($) => $.Sample, { ns: "common" })),
+			children: t(($) => $.Sample),
 		},
 	]);
 

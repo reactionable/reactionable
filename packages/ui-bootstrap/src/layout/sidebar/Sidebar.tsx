@@ -4,7 +4,6 @@ import {
 	type INavItemsProviderProps as ICoreNavItemsProviderProps,
 	type ISidebarProps as ICoreSidebarProps,
 	type INavItemsProps,
-	keyFromSelector,
 	useTranslation,
 } from "@reactionable/core";
 import { type PropsWithChildren, type ReactElement, useState } from "react";
@@ -46,14 +45,10 @@ const SidebarItems = ({
 					{!open && (
 						<Button
 							onClick={() => setOpen(!open)}
-							aria-controls={t(
-								keyFromSelector(($) => $["Collapse sidebar"], { ns: "common" }),
-							)}
+							aria-controls={t(($) => $["Collapse sidebar"])}
 							aria-expanded={open}
 						>
-							{t(
-								keyFromSelector(($) => $["Collapse sidebar"], { ns: "common" }),
-							)}
+							{t(($) => $["Collapse sidebar"])}
 						</Button>
 					)}
 					<Nav className="flex-column">

@@ -14,8 +14,8 @@ describe("ModalForm", () => {
 			<TestWrapper>
 				<ModalForm
 					submitButton="Submit modal form"
-					closeModal={jest.fn()}
-					onSubmit={jest.fn()}
+					closeModal={vi.fn()}
+					onSubmit={vi.fn()}
 					validationSchema={{
 						test: string().required("Test is required"),
 					}}

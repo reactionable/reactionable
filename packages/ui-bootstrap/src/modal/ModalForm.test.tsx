@@ -10,8 +10,8 @@ describe("ModalForm", () => {
 	beforeAll(i18nTestInstance);
 
 	it("should render without crashing", () => {
-		const closeModal = jest.fn();
-		const onSubmit = jest.fn();
+		const closeModal = vi.fn();
+		const onSubmit = vi.fn();
 
 		const result = render(
 			<TestWrapper>

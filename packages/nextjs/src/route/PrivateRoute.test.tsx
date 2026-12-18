@@ -6,14 +6,12 @@ import { TestWrapper } from "../testing/TestWrapper";
 import { PrivateRoute } from "./PrivateRoute";
 
 describe("PrivateRoute", () => {
-	let pushSpy: jest.SpyInstance;
-
 	beforeAll(i18nTestInstance);
 	beforeEach(() => {
-		pushSpy = jest.spyOn(Router, "push").mockResolvedValue(true);
+		vi.spyOn(Router, "push").mockResolvedValue(true);
 	});
 	afterEach(() => {
-		pushSpy.mockRestore();
+		vi.restoreAllMocks();
 	});
 
 	it("should render without crashing", () => {

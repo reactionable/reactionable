@@ -17,10 +17,7 @@ import type { ReactElement, ReactNode } from "react";
 import { RenderFormField } from "./RenderFormField";
 
 type MaterialFieldProps =
-	| TextFieldProps
-	| CheckboxProps
-	| SelectProps
-	| TextareaAutosizeProps;
+	TextFieldProps | CheckboxProps | SelectProps | TextareaAutosizeProps;
 
 export type IFieldElementProps = ICoreFieldElementProps & MaterialFieldProps;
 
