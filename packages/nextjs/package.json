@@ -1,6 +1,6 @@
 {
 	"name": "@reactionable/nextjs",
-	"version": "1.0.3",
+	"version": "2.0.0",
 	"description": "Reactionable package for NextJs integration",
 	"files": [
 		"lib"
@@ -50,7 +50,7 @@
 		"@emotion/cache": "^11.14.0",
 		"@emotion/react": "^11.14.0",
 		"@emotion/server": "^11.11.0",
-		"@reactionable/core": "^1.0.3",
+		"@reactionable/core": "^2.0.0",
 		"next": "^16.5.3"
 	},
 	"devDependencies": {

@@ -1,6 +1,6 @@
 {
 	"name": "@reactionable/graphql",
-	"version": "1.0.3",
+	"version": "2.0.0",
 	"description": "Reactionable GraphQL package",
 	"files": [
 		"lib"
@@ -52,7 +52,7 @@
 	"homepage": "https://github.com/reactionable/reactionable#readme",
 	"dependencies": {
 		"@apollo/client": "^4.3.11",
-		"@reactionable/core": "^1.0.3",
+		"@reactionable/core": "^2.0.0",
 		"apollo-upload-client": "^20.0.0",
 		"graphql": "^17.1.0"
 	},
