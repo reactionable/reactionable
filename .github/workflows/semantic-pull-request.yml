@@ -25,9 +25,9 @@ jobs:
         with:
           persist-credentials: false
       - name: Install repository commitlint presets
-        uses: hoverkraft-tech/ci-github-nodejs/actions/setup-node@64632ba90b771d20337b737d8b0ccee0cb7bae58 # 3.1.2
+        uses: hoverkraft-tech/ci-github-nodejs/actions/setup-node@f2b34f0bd47afc4708b4b47b0bf7471663b4f81c # 5.0.2
         with:
           working-directory: .
           ignore-scripts: "true"
       - name: Validate title
-        uses: hoverkraft-tech/ci-github-common/actions/quality/lint-pull-request-title@8a59f38999bcf4993b2edcaa43522d5d3d39078f # 7.0.2
+        uses: hoverkraft-tech/ci-github-common/actions/quality/lint-pull-request-title@fd66ce494a3ce4df1a2e57ba2b9683ae832a00a8 # 8.0.1
